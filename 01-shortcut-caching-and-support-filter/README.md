@@ -38,7 +38,7 @@ Patterns are sorted by how well they are supported on the nine inputs:
 
 What this shows:
 
-- Caching worked as a cost saver. The uncached run spent 3,001,026 steps re-running the shortcut's body and ran out of budget before finishing. The cached run ran the body only 63 times and finished in 7,658,143 steps.
+- Caching worked as a cost saver. The uncached run spent 3,001,026 steps re-running the shortcut's body and ran out of budget before finishing. The cached run spent only 63 shortcut-body steps (across 9 cached evaluations, `memo_writes` = 9) and finished in 7,658,143 steps.
 - The cached run found 398 fully supported patterns, against 372 uncached and 199 at baseline. Of those, 199 were not in the baseline at all, against 184 for the uncached run.
 - **On this 9-point run the uncached shortcut did not fall below the baseline.** It still found more than the baseline (372 vs 199), even though it ran out of budget.
 
@@ -66,7 +66,7 @@ With the shortcut, 183 patterns got a shorter formula than the baseline could wr
 | const | 42 | 24 | 18 |
 | **All** | **183** | **138** | **45** |
 
-The support filter keeps only the total and high buckets. That leaves 59 shorter forms, and all 59 are real (59/59). All 45 accidental matches sit in the low and constant buckets, which the filter drops.
+The support filter keeps only the total and high buckets. That leaves 59 shorter forms, and all 59 are real (59/59). All 45 accidental matches sit in the low and constant buckets, which the filter drops. Dropping low and const removes all 45 accidental matches (27 in low + 18 in const), at the cost of also discarding 79 shorter forms that agreed on all 12 outside points (55 in low + 24 in const).
 
 The same filter was applied to pairs of formulas that agree wherever both are defined but are undefined in different places:
 
